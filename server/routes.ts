@@ -21,7 +21,8 @@ apiRouter.post('/generate-projects', async (req: Request, res: Response) => {
     if (!Array.isArray(wasteItems) || wasteItems.length === 0) {
       return res.status(400).json({ error: 'wasteItems array is required and must not be empty.' });
     }
-
+    if (wasteItems.length > 50 || wasteItems.some((item: unknown) => typeof item !== 'string' || !item.trim() || item.length > 200)) return res.status(400).json({ error: 'Provide up to 50 non-empty items, each at most 200 characters.' });
+    
     const projects = await generateProjectsFromWaste(wasteItems);
     return res.json({ projects });
   } catch (error: any) {

@@ -1,9 +1,9 @@
-import express, { Request, Response, Router } from 'express';
+import express, { Router, type Request, type Response } from 'express';
 import {
   generateProjectsFromWaste,
   detectWasteFromImage,
   detectWasteFromImages,
-  ImageInput,
+  type ImageInput,
 } from './geminiService.ts';
 import { searchYouTubeTutorials } from './youtubeService.ts';
 
